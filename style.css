@@ -1,0 +1,109 @@
+@font-face {
+    font-family: 'MaPolicePixel';
+    src: url('PressStart2P-Regular.ttf') format('truetype');
+}
+
+body {
+	font-family: 'Press Start 2P', monospace;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 20px;
+	font-weight: 400;
+	font-style: normal;
+    line-height: 1.6; 
+}
+
+.h1 {
+	font-family: "Press Start 2P", monospace;
+	font-size: 24;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 4px solid #00ff00;
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+}
+
+nav ul {
+    list-style: none; /* Enlève les points de la liste */
+    padding: 0;
+    margin: 0;
+    display: flex; /* Aligne les liens côte à côte */
+    gap: 25px; /* Espace entre les liens */
+}
+
+.a-droite {
+  margin-left: auto; /* Pousse cet élément à l'extrémité droite */
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none; /* Enlève le soulignement */
+}
+
+nav a:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+	filter: invert(100%);
+}
+
+.nav-logo {
+	width: 50px;
+	height: auto;
+	image-rendering: pixelated;
+}
+
+.cont-img-1 {
+	width: 480px;
+	height: 360px;
+	border: 1px solid #00ff00;
+	image-rendering: pixelated;
+}
+
+.video-cv {
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #00ff00;
+  background-color: #000000;
+  display: block;
+  margin-top: 15px;
+}
+
+/* Conteneur fixé en arrière-plan */
+.bg-video-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1; /* Place l'ensemble derrière ton texte et ta navbar */
+  overflow: hidden;
+  pointer-events: none; /* Empêche la vidéo de bloquer les clics */
+}
+
+/* La vidéo remplit l'écran */
+.bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recadre proprement sans déformer */
+  opacity: 0.35; /* Baisse la luminosité pour que ton texte vert reste lisible */
+}
+
+/* Dégradé qui fond la vidéo dans la couleur de ta page (#1a1a1a) */
+.bg-degrade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 26, 26, 0.2) 0%,   /* Haut : vidéo bien visible */
+    rgba(26, 26, 26, 0.75) 60%, /* Milieu : transition douce */
+    #000000 100%                /* Bas : 100% couleur de fond de la page */
+  );
+}
