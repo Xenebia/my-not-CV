@@ -1,23 +1,30 @@
 @font-face {
-    font-family: 'MaPolicePixel';
-    src: url('PressStart2P-Regular.ttf') format('truetype');
+  font-family: 'Press Start 2P';
+  src: url('PressStart2P-Regular.ttf') format('truetype');
+}
+
+* {
+  box-sizing: border-box; /* Évite que les bordures et paddings ne déforment les largeurs */
 }
 
 body {
-	font-family: 'Press Start 2P', monospace;
-    background-color: #000000;
-    color: #ffffff;
-    padding: 20px;
-	font-weight: 400;
-	font-style: normal;
-    line-height: 1.6; 
+  font-family: 'Press Start 2P', monospace;
+  background-color: #000000;
+  color: #ffffff;
+  margin: 0;
+  padding: 20px;
+  font-weight: 400;
+  line-height: 1.8;
 }
 
 .h1 {
-	font-family: "Press Start 2P", monospace;
-	font-size: 24;
+  font-size: 24px; /* Correction : ajout de "px" */
+  color: #00ff00;
+  text-shadow: 3px 3px 0px #005500; /* Ombre portée rétro */
+  margin-bottom: 20px;
 }
 
+/* --- NAVBAR --- */
 nav {
   display: flex;
   align-items: center;
@@ -28,82 +35,85 @@ nav {
 }
 
 nav ul {
-    list-style: none; /* Enlève les points de la liste */
-    padding: 0;
-    margin: 0;
-    display: flex; /* Aligne les liens côte à côte */
-    gap: 25px; /* Espace entre les liens */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%; /* Correction : permet à .a-droite d'aller tout à droite */
+  flex-wrap: wrap; /* Évite que le menu déborde sur petit écran */
 }
 
 .a-droite {
-  margin-left: auto; /* Pousse cet élément à l'extrémité droite */
+  margin-left: auto;
 }
 
 nav a {
-    color: #ffffff;
-    text-decoration: none; /* Enlève le soulignement */
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 12px; /* Zone cliquable plus confortable */
+  display: inline-block;
+  transition: 0.1s;
 }
 
+/* Effet survol net sans invert() qui peut fausser les couleurs */
 nav a:hover {
-    background-color: #1a1a1a;
-    color: #ffffff;
-	filter: invert(100%);
+  background-color: #00ff00;
+  color: #000000;
+}
+
+/* Style spécial bouton pour "Test Zone" à droite */
+.a-droite a {
+  border: 2px solid #00ff00;
 }
 
 .nav-logo {
-	width: 50px;
-	height: auto;
-	image-rendering: pixelated;
+  width: 50px;
+  height: auto;
+  image-rendering: pixelated;
 }
 
+/* --- IMAGES & VIDÉOS --- */
 .cont-img-1 {
-	width: 480px;
-	height: 360px;
-	border: 1px solid #00ff00;
-	image-rendering: pixelated;
-}
-
-.video-cv {
   width: 100%;
-  max-width: 600px;
-  aspect-ratio: 16 / 9;
-  border: 1px solid #00ff00;
-  background-color: #000000;
-  display: block;
-  margin-top: 15px;
+  max-width: 480px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover; /* Évite de déformer l'image */
+  border: 2px solid #00ff00;
+  image-rendering: pixelated;
 }
 
-/* Conteneur fixé en arrière-plan */
+/* --- ARRIÈRE-PLAN BAD APPLE --- */
 .bg-video-container {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
-  z-index: -1; /* Place l'ensemble derrière ton texte et ta navbar */
+  z-index: -1;
   overflow: hidden;
-  pointer-events: none; /* Empêche la vidéo de bloquer les clics */
+  pointer-events: none;
 }
 
-/* La vidéo remplit l'écran */
 .bg-video {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Recadre proprement sans déformer */
-  opacity: 0.35; /* Baisse la luminosité pour que ton texte vert reste lisible */
+  object-fit: cover;
+  opacity: 0.35;
 }
 
-/* Dégradé qui fond la vidéo dans la couleur de ta page (#1a1a1a) */
 .bg-degrade {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
+  /* Dégradé harmonisé avec le fond noir pur #000000 */
   background: linear-gradient(
     to bottom,
-    rgba(26, 26, 26, 0.2) 0%,   /* Haut : vidéo bien visible */
-    rgba(26, 26, 26, 0.75) 60%, /* Milieu : transition douce */
-    #000000 100%                /* Bas : 100% couleur de fond de la page */
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.75) 60%,
+    #000000 100%
   );
 }
