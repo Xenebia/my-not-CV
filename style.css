@@ -236,13 +236,16 @@ nav a:hover {
   transition: 0.1s;
 }
 
-.back-button::before {
-  content: "< ";
-}
-
 .back-button:hover {
   background-color: #00ff00;
   color: #000000;
-  transform: translateX(-3px);
+  transform: translateX(3px);
   box-shadow: 5px 3px 0px #005500;
 }
+
+.smalltext {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+}
+
+/* Test */
